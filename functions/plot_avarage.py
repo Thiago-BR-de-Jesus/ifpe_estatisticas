@@ -2,9 +2,9 @@ from plotly.graph_objects import Figure
 import plotly.express as px
 from functions.data import download_data
 
-def plot_avarage(ticker:str, days:int) -> Figure:
+def plot_average(ticker:str, days:int) -> Figure:
     """
-    Plot avarage historical close data from Yahoo finance.
+    Plot average historical close data from Yahoo finance.
 
     Args:
         ticker (str): The ticker.
@@ -20,7 +20,7 @@ def plot_avarage(ticker:str, days:int) -> Figure:
             df,
             x = 'Date',
             y = 'ME' + strDays,
-            title = f'{ticker} avarage stock price from last ' + strDays + ' days'
+            title = f'{ticker} average stock price from last ' + strDays + ' days'
         )
     
     return fig
