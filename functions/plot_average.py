@@ -14,13 +14,13 @@ def plot_average(ticker:str, days:int) -> Figure:
     df = download_data(ticker)
     strDays = str(days)
 
-    df['ME' + strDays] = df['Close'].rolling(days).mean()
+    df[f'ME {strDays}'] = df['Close'].rolling(days).mean()
 
     fig = px.line(
             df,
             x = 'Date',
-            y = 'ME' + strDays,
-            title = f'{ticker} average stock price from last ' + strDays + ' days'
+            y = f'ME {strDays}',
+            title = f'{ticker} average stock price from last {strDays} days'
         )
     
     return fig
